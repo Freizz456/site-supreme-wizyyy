@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Gallery with Captions </title>
+    <link rel="stylesheet" href="random.css">
+</head>
+<body>
+
+    <!-- Раздел с логотипом и датой -->
+    <div class="container">
+        <header class="header">
+            <h1 class="Supreme-logo"> <em> Supreme </em> </h1>
+            <div class="date"> <!-- Возможно, дата будет заполняться с помощью JavaScript --> </div>
+        </header>
+    </div>
+
+ <div class="video-wrapper">
+    <div class="video-aspect-ratio-box">
+        <iframe
+            src="video5265092595897366872.mp4"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+        ></iframe>
+    </div>
+
+    <div class="video-controls">
+       <button id="more-random-btn" class="black-button">More random videos</button>
+        <button id="email-video-btn" class="black-button">Email this video</button>
+    </div>
+</div>
+
+
+    <!-- Модальное окно (изначально скрыто с помощью CSS) -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <button id="close-modal-btn" class="close-modal-btn">&times;</button>
+<div class="container">
+        <header class="header">
+            <h1 class="Supreme-logo"> <em> Supreme </em> </h1>
+        </header>
+    </div>
+            <div class="video-grid-wrapper">
+                <div id="video-grid" class="video-grid">
+                    <!-- Здесь будут 40 видео с помощью JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+      <div class="info-block">
+                    <a class="line rea" href="index.html">
+                      <p class="text-info"> shop </p>
+                    </a>
+                      <a class="line" href="prewiev.html">
+                        <p class="text-info"> spring/summer 2025 </p>
+                      </a>
+                        <a class="line" href="lookbook-suprme.html">
+                          <p class="text-info"> lookbook </p>
+                        </a>
+                          <a class="line" href="news.html">
+                            <p class="text-info"> news </p>
+                          </a>
+                       </div>
+                    <section class="section-footer">
+                      <div class="container-footer-1">
+                         <p> 
+                           <a class="container-footer-text" href="random.html"> random   </a> <br>
+                           <a class="container-footer-text" href="about.html"> about    </a> <br>
+                           <a class="container-footer-text" href="stores.html"> stores   </a> <br>
+                         </p>
+                       </div>
+                      <div class="container-footer-2">
+                         <p>
+                           <a class="container-footer-text" href="shop.html"> f.a.q.   </a> <br>
+                           <a class="container-footer-text" href="shop.html"> sizing   </a> <br>
+                           <a class="container-footer-text" href="contact.html"> contact  </a> <br>
+                         </p>
+                       </div>
+                     <div class="container-footer-3">
+                         <p>
+                           <a class="container-footer-text" href="shop.html"> terms    </a> <br>
+                           <a class="container-footer-text" href="shop.html"> privacy  </a> <br>
+                           <a class="container-footer-text" href="shop.html"> shipping </a> <br>
+                         </p>
+                       </div>
+                      <div class="container-footer-4">
+                    <p> <a class="container-footer-text" href="list.html"> mailing list </a></p>
+                </div>
+            </section> 
+        </body>
+    <script src="script.js"></script>
+  <script> 
+    document.addEventListener('DOMContentLoaded', () => {
+    const moreRandomBtn = document.getElementById('more-random-btn');
+    const emailVideoBtn = document.getElementById('email-video-btn'); // Кнопка Email Video
+    const modalOverlay = document.getElementById('modal-overlay');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const videoGrid = document.getElementById('video-grid');
+
+    // Список случайных YouTube ID (для демонстрации)
+    const youtubeVideoIds = [
+        'dQw4w9WgXcQ', // Rick Astley
+        'M7lc1UVf-VE', // Lo-fi Hip Hop Radio
+        'pLgJ7pk0w-s', // Amazing Nature
+        'kJQP7kiw5Fk', // Despacito
+        'JGwWNGJdvx8', // Gangnam Style
+        'q_e9BZT4EaI', // Cat playing piano
+        'xvFZjo5PgG0', // Learning React in 10 minutes
+        '21X5Y1Nn61U', // Top 10 Facts About Space
+        'C0DPdy98e4c', // Relaxing Fireplace
+        'k_9_J-a-s0g', // Beautiful Underwater World
+        'e-YR11M_14k', // Epic Music Mix
+        'bM7o7U2s2jA', // How to make a perfect coffee
+        'S-Xm7s9eGxU', // ASMR Rain Sounds
+        'sB0V9sYfE1M', // Cute Animal Compilation
+        'jNQXAC9IVRw', // Me at the zoo (first YouTube video)
+        'BBJa32lCaaY', // Billie Eilish - Bad Guy
+        'OPf0YbXqDm0', // Baby Shark
+        'VfLh30s-L9g', // Charlie bit my finger
+        'kDw2h581G6o', // Do You Want to Build a Snowman?
+        'o_l4yM2n6uU', // The Gummy Bear Song
+        // Добавим еще, чтобы было 40 уникальных или повторяющихся
+        'dQw4w9WgXcQ', 'M7lc1UVf-VE', 'pLgJ7pk0w-s', 'kJQP7kiw5Fk',
+        'JGwWNGJdvx8', 'q_e9BZT4EaI', 'xvFZjo5PgG0', '21X5Y1Nn61U',
+        'C0DPdy98e4c', 'k_9_J-a-s0g', 'e-YR11M_14k', 'bM7o7U2s2jA',
+        'S-Xm7s9eGxU', 'sB0V9sYfE1M', 'jNQXAC9IVRw', 'BBJa32lCaaY',
+        'OPf0YbXqDm0', 'VfLh30s-L9g', 'kDw2h581G6o', 'o_l4yM2n6uU'
+    ];
+
+
+    function getRandomVideoId() {
+        return youtubeVideoIds[Math.floor(Math.random() * youtubeVideoIds.length)];
+    }
+
+
+    moreRandomBtn.addEventListener('click', () => {
+        modalOverlay.classList.add('active');
+        generateVideosInModal(); 
+    });
+
+
+    closeModalBtn.addEventListener('click', () => {
+        modalOverlay.classList.remove('active');
+    });
+
+
+    modalOverlay.addEventListener('click', (event) => {
+        if (event.target === modalOverlay) {
+            modalOverlay.classList.remove('active');
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modalOverlay.classList.contains('active')) {
+            modalOverlay.classList.remove('active');
+        }
+    });
+
+
+    function generateVideosInModal() {
+        videoGrid.innerHTML = ''; 
+        for (let i = 0; i < 40; i++) {
+            const videoId = getRandomVideoId();
+            const videoItem = document.createElement('div');
+            videoItem.classList.add('video-item');
+            videoItem.innerHTML = `
+                <iframe 
+                    src="https://www.youtube.com/embed/${videoId}?controls=0&modestbranding=1" 
+                    frameborder="0"                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen
+                ></iframe>
+            `;
+            videoGrid.appendChild(videoItem);
+        }
+    }
+
+    emailVideoBtn.addEventListener('click', () => {
+        alert('Функция "Email Video" пока не реализована.');
+    });
+});
+</script>
+<script src="script.js"> </script>
